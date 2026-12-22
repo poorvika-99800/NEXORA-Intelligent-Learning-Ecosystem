@@ -1,0 +1,402 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated student or administrator profile",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 24 },
+        "college": { "type": "string", "maxLength": 160 },
+        "branch": { "type": "string", "maxLength": 80 },
+        "admissionYear": { "type": "number" },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "semester": { "type": "number" },
+        "regulation": { "type": "string", "maxLength": 32 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "onboardingCompleted": { "type": "boolean" },
+        "studyGoals": { "type": "string", "maxLength": 500 },
+        "dailyStudyHours": { "type": "number" },
+        "preferredLanguage": { "type": "string", "enum": ["English", "Telugu", "Simple English"] },
+        "xp": { "type": "number" },
+        "level": { "type": "number" },
+        "currentStreak": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 20 },
+        "themePreference": { "type": "string", "enum": ["light", "dark"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "college", "onboardingCompleted", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator allowlist document keyed by UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "AcademicConfig": {
+      "title": "AcademicConfig",
+      "description": "Branch, academic year, semester, or regulation entity",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "code": { "type": "string", "maxLength": 40 },
+        "description": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "isActive", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Academic subject metadata with credits and regulation",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 140 },
+        "code": { "type": "string", "maxLength": 32 },
+        "branch": { "type": "string", "maxLength": 80 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "semester": { "type": "number" },
+        "regulation": { "type": "string", "maxLength": 32 },
+        "credits": { "type": "number" },
+        "description": { "type": "string", "maxLength": 600 },
+        "isOfficial": { "type": "boolean" },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "code", "branch", "semester", "credits", "ownerId", "isOfficial", "createdAt", "updatedAt"]
+    },
+    "SyllabusUnit": {
+      "title": "SyllabusUnit",
+      "description": "Unit inside a subject syllabus",
+      "type": "object",
+      "properties": {
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "unitNumber": { "type": "number" },
+        "title": { "type": "string", "maxLength": 180 },
+        "topics": { "type": "string", "maxLength": 2000 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "isCompleted": { "type": "boolean" },
+        "isOfficial": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subjectId", "unitNumber", "title", "ownerId", "isOfficial", "createdAt", "updatedAt"]
+    },
+    "StudyMaterial": {
+      "title": "StudyMaterial",
+      "description": "Uploaded academic document metadata and extracted text summary",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "fileName": { "type": "string", "maxLength": 200 },
+        "fileType": { "type": "string", "enum": ["pdf", "docx", "txt", "image"] },
+        "fileSizeBytes": { "type": "number" },
+        "storageUrl": { "type": "string", "maxLength": 1000 },
+        "storagePath": { "type": "string", "maxLength": 400 },
+        "branch": { "type": "string", "maxLength": 80 },
+        "academicYear": { "type": "string", "maxLength": 32 },
+        "semester": { "type": "number" },
+        "subjectId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "unit": { "type": "string", "maxLength": 120 },
+        "topic": { "type": "string", "maxLength": 180 },
+        "extractedText": { "type": "string", "maxLength": 180000 },
+        "pageCount": { "type": "number" },
+        "processingStatus": { "type": "string", "enum": ["ready", "processing", "failed"] },
+        "visibility": { "type": "string", "enum": ["private", "official"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "fileName", "fileType", "subjectName", "processingStatus", "visibility", "createdAt", "updatedAt"]
+    },
+    "GeneratedNote": {
+      "title": "GeneratedNote",
+      "description": "AI-generated study note, summary, flashcards, formulas, or exam questions linked to a material",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "noteType": { "type": "string", "enum": ["summary", "notes", "definitions", "formulas", "concepts", "questions", "flashcards", "revision"] },
+        "title": { "type": "string", "maxLength": 180 },
+        "content": { "type": "string", "maxLength": 60000 },
+        "visibility": { "type": "string", "enum": ["private", "official"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "materialId", "noteType", "title", "content", "visibility", "createdAt"]
+    },
+    "ChatSession": {
+      "title": "ChatSession",
+      "description": "Private NEXORA Mentor conversation belonging to a student",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "answerFormat": { "type": "string", "enum": ["2-mark", "5-mark", "10-mark", "conceptual", "beginner"] },
+        "language": { "type": "string", "enum": ["English", "Telugu", "Simple English"] },
+        "materialId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "answerFormat", "language", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Message inside a private NEXORA Mentor conversation",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["user", "assistant"] },
+        "content": { "type": "string", "maxLength": 40000 },
+        "groundingLabel": { "type": "string", "enum": ["document", "mixed", "general"] },
+        "citations": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sessionId", "ownerId", "role", "content", "createdAt"]
+    },
+    "Quiz": {
+      "title": "Quiz",
+      "description": "Generated adaptive quiz configuration and questions",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 180 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "unit": { "type": "string", "maxLength": 120 },
+        "topic": { "type": "string", "maxLength": 160 },
+        "quizType": { "type": "string", "enum": ["subject", "unit", "topic", "document", "random", "exam"] },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "durationMinutes": { "type": "number" },
+        "questionCount": { "type": "number" },
+        "questionsJson": { "type": "string", "maxLength": 80000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "subjectName", "quizType", "difficulty", "questionCount", "questionsJson", "createdAt"]
+    },
+    "QuizAttempt": {
+      "title": "QuizAttempt",
+      "description": "Submitted quiz attempt with server-evaluated or verified score",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "quizId": { "type": "string", "maxLength": 128 },
+        "quizTitle": { "type": "string", "maxLength": 180 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "totalQuestions": { "type": "number" },
+        "correctCount": { "type": "number" },
+        "incorrectCount": { "type": "number" },
+        "unansweredCount": { "type": "number" },
+        "percentage": { "type": "number" },
+        "timeTakenSeconds": { "type": "number" },
+        "weakTopics": { "type": "string", "maxLength": 1000 },
+        "resultsJson": { "type": "string", "maxLength": 80000 },
+        "status": { "type": "string", "enum": ["submitted"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "quizId", "quizTitle", "subjectName", "totalQuestions", "correctCount", "percentage", "status", "createdAt"]
+    },
+    "StudentMark": {
+      "title": "StudentMark",
+      "description": "Student academic mark entry distinguishing self-reported vs verified",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subjectCode": { "type": "string", "maxLength": 32 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "semester": { "type": "number" },
+        "credits": { "type": "number" },
+        "internalMarks": { "type": "number" },
+        "assignmentMarks": { "type": "number" },
+        "externalMarks": { "type": "number" },
+        "totalMarks": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 8 },
+        "gradePoints": { "type": "number" },
+        "examStatus": { "type": "string", "enum": ["Pass", "Fail", "Pending", "Absent"] },
+        "verificationStatus": { "type": "string", "enum": ["self-reported", "verified"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectCode", "subjectName", "semester", "credits", "examStatus", "verificationStatus", "createdAt", "updatedAt"]
+    },
+    "Backlog": {
+      "title": "Backlog",
+      "description": "Recorded student arrear/backlog and recovery plan",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subjectCode": { "type": "string", "maxLength": 32 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "originalSemester": { "type": "number" },
+        "attemptCount": { "type": "number" },
+        "attemptHistory": { "type": "string", "maxLength": 1500 },
+        "status": { "type": "string", "enum": ["pending", "cleared"] },
+        "nextExamDate": { "type": "string", "maxLength": 24 },
+        "weakTopics": { "type": "string", "maxLength": 1000 },
+        "recoveryPlan": { "type": "string", "maxLength": 6000 },
+        "preparationNotes": { "type": "string", "maxLength": 3000 },
+        "progressPercent": { "type": "number" },
+        "clearedAt": { "type": "string", "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectCode", "subjectName", "originalSemester", "attemptCount", "status", "progressPercent", "createdAt", "updatedAt"]
+    },
+    "StudyTask": {
+      "title": "StudyTask",
+      "description": "Daily or weekly study planner task",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "topic": { "type": "string", "maxLength": 200 },
+        "scheduledDate": { "type": "string", "maxLength": 24 },
+        "durationMinutes": { "type": "number" },
+        "priority": { "type": "string", "enum": ["exam", "backlog", "weak-topic", "syllabus", "revision"] },
+        "status": { "type": "string", "enum": ["pending", "completed", "missed"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "topic", "scheduledDate", "durationMinutes", "priority", "status", "createdAt", "updatedAt"]
+    },
+    "StudySchedule": {
+      "title": "StudySchedule",
+      "description": "Generated study schedule snapshot",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 160 },
+        "dailyHours": { "type": "number" },
+        "summary": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "dailyHours", "summary", "createdAt"]
+    },
+    "FocusSession": {
+      "title": "FocusSession",
+      "description": "Completed Pomodoro or custom focus session",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "mode": { "type": "string", "enum": ["focus-25", "short-break-5", "long-break-15", "custom"] },
+        "durationMinutes": { "type": "number" },
+        "completedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "mode", "durationMinutes", "completedAt"]
+    },
+    "Achievement": {
+      "title": "Achievement",
+      "description": "Unlocked student achievement badge keyed deterministically to prevent duplicates",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "badgeId": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "xpAwarded": { "type": "number" },
+        "unlockedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "badgeId", "title", "xpAwarded", "unlockedAt"]
+    },
+    "Notification": {
+      "title": "Notification",
+      "description": "User notification item with read state",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "category": { "type": "string", "enum": ["exam", "task", "material", "quiz", "achievement", "study", "announcement"] },
+        "title": { "type": "string", "maxLength": 160 },
+        "message": { "type": "string", "maxLength": 800 },
+        "isRead": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "category", "title", "message", "isRead", "createdAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official campus announcement published by administrator",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "content": { "type": "string", "maxLength": 3000 },
+        "targetBranch": { "type": "string", "maxLength": 80 },
+        "priority": { "type": "string", "enum": ["normal", "important", "urgent"] },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "content", "targetBranch", "priority", "createdBy", "createdAt"]
+    },
+    "ExamCalendarItem": {
+      "title": "ExamCalendarItem",
+      "description": "Upcoming examination schedule item",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "subjectCode": { "type": "string", "maxLength": 32 },
+        "subjectName": { "type": "string", "maxLength": 140 },
+        "branch": { "type": "string", "maxLength": 80 },
+        "semester": { "type": "number" },
+        "examDate": { "type": "string", "maxLength": 24 },
+        "examType": { "type": "string", "enum": ["Internal", "Semester", "Backlog", "Practical"] },
+        "isOfficial": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "subjectName", "examDate", "examType", "isOfficial", "createdAt"]
+    },
+    "ActivityLog": {
+      "title": "ActivityLog",
+      "description": "Student activity and admin audit log entry",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128 },
+        "actorRole": { "type": "string", "enum": ["student", "admin"] },
+        "action": { "type": "string", "maxLength": 120 },
+        "detail": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorRole", "action", "detail", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "UserProfile", "description": "User profile document restricted to owner or admin" },
+    "/admins/{adminId}": { "schema": "AdminRecord", "description": "Trusted admin allowlist documents" },
+    "/branches/{docId}": { "schema": "AcademicConfig", "description": "Official college branches" },
+    "/academicYears/{docId}": { "schema": "AcademicConfig", "description": "Academic years" },
+    "/semesters/{docId}": { "schema": "AcademicConfig", "description": "Academic semesters" },
+    "/regulations/{docId}": { "schema": "AcademicConfig", "description": "Grading and curriculum regulations" },
+    "/subjects/{subjectId}": { "schema": "Subject", "description": "Official or student-added subjects" },
+    "/syllabusUnits/{unitId}": { "schema": "SyllabusUnit", "description": "Syllabus units linked to subjects" },
+    "/studyMaterials/{materialId}": { "schema": "StudyMaterial", "description": "Private student or official college study materials" },
+    "/generatedNotes/{noteId}": { "schema": "GeneratedNote", "description": "AI-generated notes, summaries, flashcards, formulas" },
+    "/chatSessions/{sessionId}": { "schema": "ChatSession", "description": "Private student AI mentor chat sessions (inaccessible to admins)" },
+    "/chatMessages/{messageId}": { "schema": "ChatMessage", "description": "Private student AI mentor chat messages (inaccessible to admins)" },
+    "/quizzes/{quizId}": { "schema": "Quiz", "description": "Student quizzes" },
+    "/quizAttempts/{attemptId}": { "schema": "QuizAttempt", "description": "Terminal immutable quiz attempts" },
+    "/studentMarks/{markId}": { "schema": "StudentMark", "description": "Student marks distinguishing self-reported vs verified" },
+    "/backlogs/{backlogId}": { "schema": "Backlog", "description": "Student backlog tracker and recovery plans" },
+    "/studyTasks/{taskId}": { "schema": "StudyTask", "description": "Adaptive study planner tasks" },
+    "/studySchedules/{scheduleId}": { "schema": "StudySchedule", "description": "Generated study plan snapshots" },
+    "/focusSessions/{sessionId}": { "schema": "FocusSession", "description": "Completed focus timer sessions" },
+    "/achievements/{achievementId}": { "schema": "Achievement", "description": "Earned badges preventing duplicates" },
+    "/notifications/{notificationId}": { "schema": "Notification", "description": "User notifications" },
+    "/announcements/{announcementId}": { "schema": "Announcement", "description": "Official announcements" },
+    "/examCalendar/{examId}": { "schema": "ExamCalendarItem", "description": "Official or personal exam schedule entries" },
+    "/activityLogs/{logId}": { "schema": "ActivityLog", "description": "Append-only student activity and admin audit logs" }
+  }
+}

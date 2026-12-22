@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA",
+  "description": "AI-powered personalized academic learning and performance management ecosystem for B.Tech students at Annamacharya Institute of Technology and Sciences (AITS), Tirupati, Andhra Pradesh, India. Your Potential. Your Pace. Your Future.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

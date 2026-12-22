@@ -1,0 +1,209 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-display: "Manrope", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --color-forest: #142C2B;
+  --color-forest-deep: #0E1F1E;
+  --color-emerald-brand: #287C68;
+  --color-emerald-hover: #206655;
+  --color-champagne: #D9A85B;
+  --color-champagne-muted: #C5954A;
+  --color-ivory: #F4F1E8;
+  --color-ivory-soft: #FAF8F3;
+  --color-sage: #E3EAE3;
+  --color-sage-soft: #EDF2ED;
+  --color-charcoal: #263A35;
+
+  --shadow-soft: 0 1px 2px rgba(20, 44, 43, 0.04), 0 8px 24px -12px rgba(20, 44, 43, 0.08);
+  --shadow-lift: 0 2px 6px rgba(20, 44, 43, 0.06), 0 14px 32px -12px rgba(20, 44, 43, 0.14);
+}
+
+@keyframes nexoraPageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nexora-page-enter {
+  animation: nexoraPageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nexoraBadgePop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.015);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.nexora-badge-pop {
+  animation: nexoraBadgePop 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes nexoraGoldShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.nexora-gold-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(217, 168, 91, 0.08) 0%,
+    rgba(217, 168, 91, 0.24) 50%,
+    rgba(217, 168, 91, 0.08) 100%
+  );
+  background-size: 200% 100%;
+  animation: nexoraGoldShimmer 3.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nexora-page-enter,
+  .nexora-badge-pop,
+  .nexora-gold-shimmer {
+    animation: none;
+  }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    letter-spacing: -0.015em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Custom quiet scrollbars */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(20, 44, 43, 0.18);
+    border-radius: 999px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: rgba(217, 168, 91, 0.24);
+  }
+}
+
+/* Smooth markdown rendering inside NEXORA Mentor & Document Notes */
+.nexora-prose h1,
+.nexora-prose h2,
+.nexora-prose h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  margin-top: 1.15em;
+  margin-bottom: 0.45em;
+  line-height: 1.3;
+}
+.nexora-prose h1 { font-size: 1.25rem; }
+.nexora-prose h2 { font-size: 1.1rem; }
+.nexora-prose h3 { font-size: 0.98rem; }
+.nexora-prose p {
+  margin-bottom: 0.65em;
+  line-height: 1.65;
+}
+.nexora-prose ul,
+.nexora-prose ol {
+  margin-left: 1.25rem;
+  margin-bottom: 0.75em;
+}
+.nexora-prose ul { list-style-type: disc; }
+.nexora-prose ol { list-style-type: decimal; }
+.nexora-prose li { margin-bottom: 0.3em; line-height: 1.6; }
+.nexora-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.15em 0.35em;
+  border-radius: 0.25rem;
+  background-color: rgba(20, 44, 43, 0.08);
+}
+.dark .nexora-prose code {
+  background-color: rgba(217, 168, 91, 0.14);
+}
+.nexora-prose pre {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  padding: 0.9rem 1rem;
+  border-radius: 0.625rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+  background-color: #142C2B;
+  color: #F4F1E8;
+}
+.nexora-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+.nexora-prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.45rem 0.25rem;
+  margin: 0.65rem 0;
+}
+.nexora-prose .katex {
+  font-size: 1.02em;
+}
+.nexora-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0.75rem 0;
+  font-size: 0.88rem;
+  display: block;
+  overflow-x: auto;
+}
+.nexora-prose th,
+.nexora-prose td {
+  border: 1px solid rgba(20, 44, 43, 0.12);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+}
+.dark .nexora-prose th,
+.dark .nexora-prose td {
+  border-color: rgba(227, 234, 227, 0.14);
+}
+.nexora-prose strong {
+  font-weight: 600;
+}
+.nexora-prose blockquote {
+  padding: 0.5rem 0.9rem;
+  margin: 0.65rem 0;
+  border-radius: 0.5rem;
+  background-color: rgba(40, 124, 104, 0.08);
+}
+
